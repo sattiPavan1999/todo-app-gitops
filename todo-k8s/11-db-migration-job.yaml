@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: todo-db-migration
-  namespace: todo-app
+  namespace: todo-app-dev
   annotations:
     argocd.argoproj.io/sync-wave: "3"
 spec:
