@@ -41,7 +41,6 @@ frontend:
 
 ingress:
   enabled: true
-  host: test.todo.local
   className: nginx
 
   annotations:

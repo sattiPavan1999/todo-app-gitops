@@ -19,6 +19,7 @@ backend:
     port: 8080
     targetPort: 8080
 
+
 frontend:
   replicaCount: 2
 
@@ -39,9 +40,9 @@ frontend:
   config:
     API_URL: "/api"
 
+
 ingress:
   enabled: true
-  host: dev.todo.local
   className: nginx
 
   annotations:
@@ -59,6 +60,7 @@ ingress:
       service:
         name: frontend
         port: 80
+
 
 postgres:
   replicaCount: 1
@@ -96,6 +98,8 @@ postgres:
     liveness:
       initialDelaySeconds: 30
       periodSeconds: 10
+
+
 
 migration:
   image:
