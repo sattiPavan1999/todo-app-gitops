@@ -1,0 +1,20 @@
+backend:
+  replicaCount: 2
+
+  image:
+    repository: pavanreddy1999/todo-backend
+    tag: "b71bb29"
+    pullPolicy: Always
+
+  containerPort: 8080
+
+  env:
+    ASPNETCORE_HTTP_PORTS: "8080"
+    ASPNETCORE_ENVIRONMENT: "Production"
+
+  existingSecret: postgres-secret
+
+  service:
+    type: ClusterIP
+    port: 8080
+    targetPort: 8080
