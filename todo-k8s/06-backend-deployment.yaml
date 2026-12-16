@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: todo-backend
-          image: pavanreddy1999/todo-backend:9c78a91
+          image: pavanreddy1999/todo-backend:b71bb29
           imagePullPolicy: Always
           ports:
             - containerPort: 8080

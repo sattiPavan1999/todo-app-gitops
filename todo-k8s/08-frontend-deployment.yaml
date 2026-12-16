@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: todo-frontend
-          image: pavanreddy1999/todo-frontend:9a2aeca
+          image: pavanreddy1999/todo-frontend:b71bb29
           imagePullPolicy: Always
           ports:
             - containerPort: 80
