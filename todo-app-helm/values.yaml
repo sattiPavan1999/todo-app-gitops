@@ -18,3 +18,97 @@ backend:
     type: ClusterIP
     port: 8080
     targetPort: 8080
+
+
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: pavanreddy1999/todo-frontend
+    tag: "b71bb29"
+    pullPolicy: Always
+
+  containerPort: 80
+
+  existingConfigMap: frontend-config
+
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+
+  config:
+    API_URL: "/api"
+
+
+ingress:
+  enabled: true
+  className: nginx
+
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+
+  rules:
+    - path: /api
+      pathType: Prefix
+      service:
+        name: backend
+        port: 8080
+
+    - path: /
+      pathType: Prefix
+      service:
+        name: frontend
+        port: 80
+
+
+postgres:
+  replicaCount: 1
+
+  headlessService:
+    name: postgres-headless
+    port: 5432
+    targetPort: 5432
+
+  service:
+    name: postgres
+    type: ClusterIP
+    port: 5432
+    targetPort: 5432
+
+  image:
+    repository: postgres
+    tag: "17-alpine"
+    pullPolicy: IfNotPresent
+
+  containerPort: 5432
+
+  existingSecret: postgres-secret
+
+  pgdata: /var/lib/postgresql/data/data2
+
+  persistence:
+    accessMode: ReadWriteOnce
+    size: 5Gi
+
+  probes:
+    readiness:
+      initialDelaySeconds: 10
+      periodSeconds: 5
+    liveness:
+      initialDelaySeconds: 30
+      periodSeconds: 10
+
+
+
+migration:
+  image:
+    repository: pavanreddy1999/todo-backend
+    tag: "v2"
+    pullPolicy: Always
+  existingSecret: postgres-secret
+  backoffLimit: 3
+  command:
+    - dotnet
+    - Todo.Api.dll
+    - --migrate

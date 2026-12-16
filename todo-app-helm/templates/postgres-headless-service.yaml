@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.postgres.headlessService.name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  clusterIP: None
+  selector:
+    app: postgres
+  ports:
+    - port: {{ .Values.postgres.headlessService.port }}
+      targetPort: {{ .Values.postgres.headlessService.targetPort }}
+      protocol: TCP
