@@ -104,7 +104,7 @@ postgres:
 migration:
   image:
     repository: pavanreddy1999/todo-backend
-    tag: "v2"
+    tag: "b71bb29"
     pullPolicy: Always
   existingSecret: postgres-secret
   backoffLimit: 3
